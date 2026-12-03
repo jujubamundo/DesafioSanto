@@ -7,11 +7,12 @@ terraform {
   }
 }
 
+# As credenciais NÃO ficam no repositório: o provider lê a variável de ambiente
+# GOOGLE_APPLICATION_CREDENTIALS (ou o login do gcloud). Veja o README.
 provider "google" {
-  credentials = file("chave.json")
-  project     = "desafiosanto"
-  region      = "us-central1"
-  zone        = "us-central1-c"
+  project = var.project
+  region  = var.region
+  zone    = var.zone
 }
 
 # Criação da VPC
@@ -162,4 +163,4 @@ resource "google_compute_instance_group" "instance_group_02" {
   instances = [
     google_compute_instance.vm_instance_02.id
   ]
-}
+}

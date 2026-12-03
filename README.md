@@ -28,10 +28,24 @@ Certifique-se de que o Terraform está instalado na sua máquina. Você pode bai
 
 #### 2.2 Autenticação no GCP
 
-Configure o arquivo de credenciais `chave.json` no diretório do projeto:
+As credenciais **nunca** são versionadas neste repositório (veja o `.gitignore`). Use uma das opções:
+
+- **Login de usuário (recomendado para uso local):**
+  ```bash
+  gcloud auth application-default login
+  ```
+- **Conta de serviço:** gere uma chave JSON no Console do GCP, guarde-a **fora** da pasta do projeto e aponte para ela:
+  ```bash
+  export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/gcp/minha-chave.json"
+  ```
+
+Informe o ID do seu projeto ao rodar os comandos (ou crie um `terraform.tfvars`, que também é ignorado pelo Git):
 ```bash
-export GOOGLE_APPLICATION_CREDENTIALS="caminho/para/sua/chave.json"
+export TF_VAR_project="seu-projeto-gcp"
 ```
+
+> O estado do Terraform (`terraform.tfstate`) pode conter dados sensíveis e também não é versionado. Em equipe, o ideal é usar um backend remoto (ex.: bucket no Cloud Storage).
+
 #### 2.3 Inicializar o Terraform
 
 No diretório do projeto, execute o comando abaixo para baixar os plugins necessários:

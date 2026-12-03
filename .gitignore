@@ -1,0 +1,11 @@
+# Credenciais
+*.json
+!package*.json
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
